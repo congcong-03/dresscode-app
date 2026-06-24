@@ -15,7 +15,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
-      theme: 'white',
+      theme: 'warm',
       language: 'zh',
       setTheme: (theme: ThemeName) => set({ theme }),
       setLanguage: (language: Language) => set({ language }),

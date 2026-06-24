@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, FlatList } from 'react-native';
+import { View, Text } from 'react-native';
 import { Image } from 'expo-image';
 import { useTheme } from '../../providers/ThemeProvider';
 import { CostPerWearStat } from '../../types/database';
@@ -23,16 +23,22 @@ export function CostPerWearChart({ data }: CostPerWearChartProps) {
             flexDirection: 'row',
             alignItems: 'center',
             paddingVertical: theme.spacing.sm,
+            paddingHorizontal: theme.spacing.md,
+            marginBottom: theme.spacing.xs,
             gap: theme.spacing.md,
+            backgroundColor: theme.colors.card,
+            borderRadius: theme.radii.md,
+            borderWidth: 1,
+            borderColor: theme.colors.borderLight,
           }}
         >
           {/* Rank */}
           <Text
             style={{
-              width: 20,
+              width: 22,
               fontSize: 13,
-              fontWeight: '600',
-              color: index < 3 ? theme.colors.accent : theme.colors.textSecondary,
+              fontWeight: '700',
+              color: index < 3 ? theme.colors.accentDark : theme.colors.textSecondary,
               textAlign: 'center',
             }}
           >
@@ -42,10 +48,10 @@ export function CostPerWearChart({ data }: CostPerWearChartProps) {
           {/* Image */}
           <View
             style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              backgroundColor: theme.colors.surface,
+              width: 40,
+              height: 40,
+              borderRadius: theme.radii.md,
+              backgroundColor: theme.colors.surfaceSecondary,
               overflow: 'hidden',
             }}
           >
@@ -60,14 +66,14 @@ export function CostPerWearChart({ data }: CostPerWearChartProps) {
 
           {/* Info & Bar */}
           <View style={{ flex: 1 }}>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 2 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 3 }}>
               <Text
-                style={[theme.typography.caption, { fontWeight: '500', color: theme.colors.textPrimary }]}
+                style={[theme.typography.caption, { fontWeight: '600', color: theme.colors.textPrimary }]}
                 numberOfLines={1}
               >
                 {item.name}
               </Text>
-              <Text style={[theme.typography.caption, { fontWeight: '600', color: theme.colors.accent }]}>
+              <Text style={[theme.typography.caption, { fontWeight: '700', color: theme.colors.accentDark }]}>
                 {formatPrice(item.cost_per_wear)}
               </Text>
             </View>
@@ -83,14 +89,11 @@ export function CostPerWearChart({ data }: CostPerWearChartProps) {
                 style={{
                   height: '100%',
                   width: `${Math.min((item.cost_per_wear / maxCPW) * 100, 100)}%`,
-                  backgroundColor: theme.colors.accent,
+                  backgroundColor: index < 3 ? theme.colors.accent : theme.colors.border,
                   borderRadius: 2,
                 }}
               />
             </View>
-            <Text style={[theme.typography.label, { color: theme.colors.textTertiary, marginTop: 1 }]}>
-              {item.wear_count} 次穿着
-            </Text>
           </View>
         </View>
       ))}

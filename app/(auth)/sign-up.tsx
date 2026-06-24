@@ -104,14 +104,14 @@ export default function SignUpScreen() {
                   keyboardType="email-address"
                   autoCorrect={false}
                   style={{
-                    backgroundColor: theme.colors.surface,
+                    backgroundColor: theme.colors.card,
                     borderRadius: theme.radii.md,
                     paddingHorizontal: theme.spacing.lg,
                     paddingVertical: theme.spacing.md + 2,
                     fontSize: 16,
                     color: theme.colors.textPrimary,
-                    borderWidth: 0.5,
-                    borderColor: theme.colors.borderLight,
+                    borderWidth: 1.5,
+                    borderColor: theme.colors.border,
                   }}
                 />
               </View>
@@ -132,14 +132,14 @@ export default function SignUpScreen() {
                   placeholderTextColor={theme.colors.textTertiary}
                   secureTextEntry
                   style={{
-                    backgroundColor: theme.colors.surface,
+                    backgroundColor: theme.colors.card,
                     borderRadius: theme.radii.md,
                     paddingHorizontal: theme.spacing.lg,
                     paddingVertical: theme.spacing.md + 2,
                     fontSize: 16,
                     color: theme.colors.textPrimary,
-                    borderWidth: 0.5,
-                    borderColor: theme.colors.borderLight,
+                    borderWidth: 1.5,
+                    borderColor: theme.colors.border,
                   }}
                 />
               </View>
@@ -160,14 +160,14 @@ export default function SignUpScreen() {
                   placeholderTextColor={theme.colors.textTertiary}
                   secureTextEntry
                   style={{
-                    backgroundColor: theme.colors.surface,
+                    backgroundColor: theme.colors.card,
                     borderRadius: theme.radii.md,
                     paddingHorizontal: theme.spacing.lg,
                     paddingVertical: theme.spacing.md + 2,
                     fontSize: 16,
                     color: theme.colors.textPrimary,
-                    borderWidth: 0.5,
-                    borderColor: theme.colors.borderLight,
+                    borderWidth: 1.5,
+                    borderColor: theme.colors.border,
                   }}
                 />
               </View>

@@ -18,16 +18,16 @@ export function Tag({ label, color, selected = true, small = false }: TagProps) 
       style={{
         backgroundColor: selected ? color + '18' : 'transparent',
         paddingHorizontal: small ? theme.spacing.sm : theme.spacing.md,
-        paddingVertical: small ? 2 : theme.spacing.xs,
-        borderRadius: theme.radii.full,
+        paddingVertical: small ? 3 : theme.spacing.xs,
+        borderRadius: theme.radii.md,
         borderWidth: 1,
-        borderColor: selected ? color + '40' : theme.colors.border,
+        borderColor: selected ? color + '50' : theme.colors.border,
       }}
     >
       <Text
         style={{
           fontSize: small ? 11 : 12,
-          fontWeight: '500',
+          fontWeight: '600',
           color: selected ? color : theme.colors.textTertiary,
         }}
       >

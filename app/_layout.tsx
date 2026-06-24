@@ -23,6 +23,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    ZCOOLKuaiLe: require('../assets/fonts/ZCOOLKuaiLe-Regular.ttf'),
   });
 
   useEffect(() => {
@@ -56,8 +57,8 @@ function RootNavigator() {
 
   if (loading) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
-        <ActivityIndicator size="large" color="#6B9BD2" />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FAF3E6' }}>
+        <ActivityIndicator size="large" color="#8BB4C8" />
       </View>
     );
   }
@@ -74,7 +75,7 @@ function RootNavigator() {
               headerTitle: '',
               headerBackTitle: '返回',
               headerTransparent: true,
-              headerTintColor: '#1A1A1A',
+              headerTintColor: '#5C3D2E',
             }}
           />
           <Stack.Screen
@@ -83,7 +84,7 @@ function RootNavigator() {
               presentation: 'modal',
               headerShown: true,
               headerTitle: '添加单品',
-              headerTintColor: '#1A1A1A',
+              headerTintColor: '#5C3D2E',
             }}
           />
           <Stack.Screen
@@ -92,7 +93,7 @@ function RootNavigator() {
               headerShown: true,
               headerTitle: '编辑单品',
               headerBackTitle: '返回',
-              headerTintColor: '#1A1A1A',
+              headerTintColor: '#5C3D2E',
             }}
           />
           <Stack.Screen
@@ -101,7 +102,7 @@ function RootNavigator() {
               headerShown: true,
               headerTitle: '设置',
               headerBackTitle: '返回',
-              headerTintColor: '#1A1A1A',
+              headerTintColor: '#5C3D2E',
             }}
           />
         </>

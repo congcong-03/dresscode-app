@@ -18,25 +18,25 @@ export function StatCard({ label, value, icon, color, prefix }: StatCardProps) {
 
   return (
     <Card style={{ flex: 1, minWidth: 150 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: theme.spacing.sm }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: theme.spacing.md }}>
         <View
           style={{
-            width: 32,
-            height: 32,
-            borderRadius: 8,
-            backgroundColor: iconColor + '18',
+            width: 38,
+            height: 38,
+            borderRadius: theme.radii.md,
+            backgroundColor: iconColor + '20',
             alignItems: 'center',
             justifyContent: 'center',
             marginRight: theme.spacing.sm,
           }}
         >
-          <Ionicons name={icon} size={16} color={iconColor} />
+          <Ionicons name={icon} size={18} color={iconColor} />
         </View>
       </View>
       <Text
         style={[
           theme.typography.statNumber,
-          { color: theme.colors.textPrimary, marginBottom: 2 },
+          { color: theme.colors.textPrimary, marginBottom: 4 },
         ]}
         numberOfLines={1}
         adjustsFontSizeToFit

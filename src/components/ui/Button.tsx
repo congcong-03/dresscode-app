@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, ActivityIndicator } from 'react-native';
+import { Text, ActivityIndicator } from 'react-native';
 import { useTheme } from '../../providers/ThemeProvider';
 import { AnimatedPressable } from './AnimatedPressable';
 
@@ -28,7 +28,7 @@ export function Button({
   const { colors, radii, spacing } = theme;
 
   const getBgColor = () => {
-    if (disabled) return colors.border;
+    if (disabled) return colors.borderLight;
     switch (variant) {
       case 'primary': return colors.accent;
       case 'secondary': return 'transparent';
@@ -40,17 +40,17 @@ export function Button({
   const getTextColor = () => {
     if (disabled) return colors.textTertiary;
     switch (variant) {
-      case 'primary': return '#FFFFFF';
-      case 'secondary': return colors.accent;
+      case 'primary': return '#FFFCF5';
+      case 'secondary': return colors.accentDark;
       case 'ghost': return colors.textSecondary;
-      case 'danger': return '#FFFFFF';
+      case 'danger': return '#FFFCF5';
     }
   };
 
   const getPaddingV = () => {
     switch (size) {
       case 'sm': return spacing.sm;
-      case 'md': return spacing.md;
+      case 'md': return spacing.md - 2;
       case 'lg': return spacing.lg;
     }
   };
@@ -72,9 +72,9 @@ export function Button({
           backgroundColor: getBgColor(),
           paddingVertical: getPaddingV(),
           paddingHorizontal: spacing.xxl,
-          borderRadius: radii.full,
+          borderRadius: radii.lg,
           borderWidth: variant === 'secondary' ? 1.5 : 0,
-          borderColor: variant === 'secondary' ? colors.accent : 'transparent',
+          borderColor: variant === 'secondary' ? colors.accentDark : 'transparent',
           alignItems: 'center',
           justifyContent: 'center',
           flexDirection: 'row',
@@ -88,7 +88,8 @@ export function Button({
         style={{
           color: getTextColor(),
           fontSize: getFontSize(),
-          fontWeight: '600',
+          fontWeight: '700',
+          letterSpacing: 0.3,
         }}
       >
         {title}

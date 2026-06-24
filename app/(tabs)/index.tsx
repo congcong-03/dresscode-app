@@ -36,25 +36,55 @@ export default function HomeScreen() {
         >
           <View>
             <Text style={[theme.typography.caption, { color: theme.colors.textSecondary }]}>
-              {t('home.greeting')}
+              {t('home.greeting')} 👋
             </Text>
-            <Text style={[theme.typography.title, { color: theme.colors.textPrimary }]}>
+            <Text style={[theme.typography.title, { color: theme.colors.textPrimary, fontFamily: 'ZCOOLKuaiLe' }]}>
               {t('home.title')}
             </Text>
           </View>
           <AnimatedPressable
             onPress={() => router.push('/settings')}
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: 20,
-              backgroundColor: theme.colors.surface,
+              width: 42,
+              height: 42,
+              borderRadius: theme.radii.lg,
+              backgroundColor: theme.colors.card,
               alignItems: 'center',
               justifyContent: 'center',
+              borderWidth: 1.5,
+              borderColor: theme.colors.borderLight,
             }}
           >
             <Ionicons name="settings-outline" size={20} color={theme.colors.textSecondary} />
           </AnimatedPressable>
+        </View>
+
+        {/* Weather / Date row */}
+        <View
+          style={{
+            marginHorizontal: theme.spacing.lg,
+            marginBottom: theme.spacing.xl,
+            paddingHorizontal: theme.spacing.lg,
+            paddingVertical: theme.spacing.md + 2,
+            backgroundColor: theme.colors.card,
+            borderRadius: theme.radii.lg,
+            borderWidth: 1.5,
+            borderColor: theme.colors.border,
+            borderStyle: 'dashed',
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm }}>
+            <Text style={{ fontSize: 18 }}>☀️</Text>
+            <Text style={[theme.typography.caption, { color: theme.colors.textSecondary }]}>
+              6月24日 周三 · 上海
+            </Text>
+          </View>
+          <Text style={[theme.typography.caption, { color: theme.colors.accentDark, fontWeight: '600' }]}>
+            📅 28°
+          </Text>
         </View>
 
         {/* Dashboard Stats */}
@@ -63,7 +93,11 @@ export default function HomeScreen() {
         {/* Recently Worn */}
         {recentItems && recentItems.length > 0 && (
           <View style={{ marginTop: theme.spacing.xl }}>
-            <SectionHeader title={t('home.recentlyWorn')} />
+            <SectionHeader
+              title={`🌟 ${t('home.recentlyWorn')}`}
+              actionLabel="查看全部 →"
+              onAction={() => router.push('/wardrobe')}
+            />
             <RecentWornRow items={recentItems} />
           </View>
         )}
@@ -73,22 +107,22 @@ export default function HomeScreen() {
           onPress={() => router.push('/add-item')}
           style={{
             position: 'absolute',
-            bottom: 20,
-            right: 20,
+            bottom: 8,
+            right: 8,
             width: 56,
             height: 56,
             borderRadius: 28,
             backgroundColor: theme.colors.accent,
             alignItems: 'center',
             justifyContent: 'center',
-            shadowColor: theme.colors.accent,
+            shadowColor: theme.colors.accentDark,
             shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.35,
-            shadowRadius: 8,
+            shadowOpacity: 0.3,
+            shadowRadius: 10,
             elevation: 6,
           }}
         >
-          <Ionicons name="add" size={28} color="#FFF" />
+          <Ionicons name="add" size={28} color="#FFFCF5" />
         </AnimatedPressable>
       </ScrollView>
     </SafeAreaView>

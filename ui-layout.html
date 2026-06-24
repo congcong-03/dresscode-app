@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>衣橱 App — UI 布局概念图</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #d9cdb3;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139,119,90,0.04) 2px, rgba(139,119,90,0.04) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139,119,90,0.03) 2px, rgba(139,119,90,0.03) 4px),
+      radial-gradient(ellipse at 20% 50%, rgba(180,160,130,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(190,170,140,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 80%, rgba(175,155,125,0.2) 0%, transparent 50%);
+    font-family: 'Noto Sans SC', sans-serif;
+    padding: 20px;
+  }
+
+  /* ── 手机外框 ── */
+  .phone-frame {
+    width: 390px;
+    min-height: 844px;
+    background: #faf3e6;
+    background-image:
+      radial-gradient(ellipse at 30% 10%, rgba(210,190,150,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 90%, rgba(200,180,140,0.12) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    border-radius: 44px;
+    box-shadow:
+      0 2px 4px rgba(90,70,40,0.08),
+      0 8px 24px rgba(90,70,40,0.12),
+      0 20px 48px rgba(90,70,40,0.14),
+      inset 0 0 0 1px rgba(139,119,90,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ── 状态栏 ── */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b5a40;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .status-icons { display: flex; gap: 6px; align-items: center; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #6b5a40; }
+
+  /* ── 顶部导航 ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px 8px;
+  }
+  .header h1 {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 26px;
+    color: #5c3d2e;
+    letter-spacing: 2px;
+  }
+  .header-actions { display: flex; gap: 14px; }
+
+  /* ── 手绘图标通用 ── */
+  .doodle-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .doodle-icon svg { width: 100%; height: 100%; }
+
+  /* ── 搜索栏 ── */
+  .search-bar-wrap { padding: 8px 20px 12px; }
+  .search-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.55);
+    border: 2px solid #c4a882;
+    border-radius: 20px;
+    padding: 10px 16px;
+    box-shadow: 0 1px 3px rgba(120,100,70,0.06);
+  }
+  .search-bar input {
+    flex: 1; border: none; background: transparent;
+    font-size: 14px; color: #5c3d2e; outline: none;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .search-bar input::placeholder { color: #b8a080; }
+
+  /* ── 天气+日期栏 ── */
+  .weather-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 20px; padding: 10px 16px;
+    background: rgba(200,210,225,0.18);
+    border: 1.5px dashed #c4a882;
+    border-radius: 16px;
+    font-size: 12px; color: #6b5a40;
+  }
+  .weather-left { display: flex; align-items: center; gap: 8px; }
+  .temp { font-size: 18px; font-weight: 700; color: #5c3d2e; }
+
+  /* ── 衣橱图标卡片（主视觉） ── */
+  .wardrobe-icon-hero {
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 20px 4px;
+  }
+  .wardrobe-hero-svg { width: 100%; max-height: 120px; }
+
+  /* ── 快捷分类圆钮 ── */
+  .quick-categories {
+    display: flex; justify-content: space-around;
+    padding: 8px 16px; gap: 8px;
+  }
+  .cat-pill {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 11px; color: #6b5a40; font-weight: 500;
+  }
+  .cat-circle {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 2px solid #c4a882;
+    background: rgba(255,255,255,0.5);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(120,100,70,0.06);
+  }
+  .cat-circle svg { width: 28px; height: 28px; }
+  .cat-circle.active {
+    background: #fff9f0;
+    border-color: #a4c8d8;
+    box-shadow: 0 2px 8px rgba(140,180,200,0.2);
+  }
+
+  /* ── 章节标题 ── */
+  .section-title {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px 8px;
+  }
+  .section-title h3 {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    font-size: 18px; color: #5c3d2e; letter-spacing: 1px;
+  }
+  .section-title span {
+    font-size: 12px; color: #a0b8c8; font-weight: 500;
+  }
+
+  /* ── 穿搭卡片 ── */
+  .outfit-scroll {
+    display: flex; gap: 12px; padding: 0 20px 12px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .outfit-scroll::-webkit-scrollbar { display: none; }
+
+  .outfit-card {
+    min-width: 140px;
+    background: rgba(255,255,255,0.6);
+    border: 2px solid #ddd0bb;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(120,100,70,0.06);
+    transition: transform 0.2s;
+  }
+  .outfit-card:hover { transform: translateY(-2px); }
+  .outfit-img-placeholder {
+    height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(245,240,230,0.5);
+  }
+  .outfit-info { padding: 10px 12px; }
+  .outfit-info .label { font-size: 13px; font-weight: 600; color: #5c3d2e; }
+  .outfit-info .sub  { font-size: 11px; color: #a09070; margin-top: 2px; }
+  .outfit-tags { display: flex; gap: 4px; margin-top: 6px; }
+  .tag {
+    font-size: 10px; padding: 2px 8px;
+    border-radius: 10px; font-weight: 500;
+  }
+  .tag-occasion { background: rgba(210,190,150,0.25); color: #8b7250; }
+  .tag-season  { background: rgba(140,180,200,0.2); color: #6b8a9a; }
+
+  /* ── 衣柜单品网格 ── */
+  .wardrobe-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px; padding: 0 20px 16px;
+  }
+  .item-card {
+    aspect-ratio: 1 / 1.1;
+    background: rgba(255,255,255,0.55);
+    border: 2px solid #ddd0bb;
+    border-radius: 18px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(120,100,70,0.05);
+    font-size: 11px; color: #6b5a40; font-weight: 500;
+  }
+  .item-card .item-icon { width: 44px; height: 44px; }
+  .item-card .item-count {
+    font-size: 10px; color: #b09070;
+    background: rgba(210,190,150,0.2);
+    padding: 1px 8px; border-radius: 8px;
+  }
+
+  /* ── 底部导航 ── */
+  .bottom-nav {
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 10px 16px 20px;
+    border-top: 1.5px solid rgba(196,168,130,0.2);
+    background: rgba(250,243,230,0.7);
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; color: #a09070; font-weight: 500;
+  }
+  .nav-item.active { color: #5c3d2e; font-weight: 700; }
+  .nav-item svg { width: 24px; height: 24px; }
+
+  /* ── home indicator ── */
+  .home-indicator {
+    width: 120px; height: 5px;
+    background: #c4a882; border-radius: 3px;
+    margin: 0 auto 10px;
+  }
+
+  /* ── 点缀元素 ── */
+  .sparkle {
+    position: absolute; pointer-events: none; opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- 状态栏 -->
+  <div class="status-bar">
+    <span>9:41</span>
+    <div class="status-icons">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b5a40" stroke-width="2" stroke-linecap="round"><rect x="1" y="5" width="4" height="11" rx="1"/><rect x="7.5" y="2" width="4" height="14" rx="1"/><rect x="14" y="8" width="4" height="8" rx="1"/><rect x="20.5" y="4" width="4" height="12" rx="1"/></svg>
+      <span>5G</span>
+      <svg width="18" height="12" viewBox="0 0 36 24" fill="none" stroke="#6b5a40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="32" height="20" rx="4"/><rect x="5" y="4" width="24" height="14" rx="1"/><line x1="34" y1="8" x2="34" y2="14"/></svg>
+    </div>
+  </div>
+
+  <!-- 头部 -->
+  <div class="header">
+    <h1>✨ 我的衣橱</h1>
+    <div class="header-actions">
+      <!-- 铃铛 -->
+      <div class="doodle-icon">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 28c-1 3 0 6 2 7s6 1 8-1"/>
+          <path d="M28 28c1 3 0 6-2 7s-6 1-8-1"/>
+          <path d="M20 8c-5 0-8 4-8 8v6c0 2-2 4-3 5h22c-1-1-3-3-3-5v-6c0-4-3-8-8-8z"/>
+          <circle cx="30" cy="10" r="4" fill="#d4956a" stroke="none" opacity="0.8"/>
+        </svg>
+      </div>
+      <!-- 衣橱主图标 -->
+      <div class="doodle-icon">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="6" width="24" height="28" rx="2"/>
+          <line x1="20" y1="6" x2="20" y2="34"/>
+          <circle cx="18" cy="20" r="1.5" fill="#5c3d2e" stroke="none"/>
+          <circle cx="22" cy="20" r="1.5" fill="#5c3d2e" stroke="none"/>
+          <line x1="14" y1="12" x2="18" y2="12"/>
+          <line x1="22" y1="12" x2="26" y2="12"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 搜索栏 -->
+  <div class="search-bar-wrap">
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8a080" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+      <input type="text" placeholder="搜索衣物、风格、颜色…">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b8a080" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    </div>
+  </div>
+
+  <!-- 天气栏 -->
+  <div class="weather-row">
+    <div class="weather-left">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none" stroke="#e0b860" stroke-width="2" stroke-linecap="round">
+        <circle cx="20" cy="18" r="9"/>
+        <line x1="20" y1="3" x2="20" y2="7"/>
+        <line x1="20" y1="29" x2="20" y2="33"/>
+        <line x1="8" y1="18" x2="4" y2="18"/>
+        <line x1="32" y1="18" x2="36" y2="18"/>
+        <line x1="11.5" y1="9.5" x2="8" y2="6"/>
+        <line x1="28.5" y1="26.5" x2="32" y2="30"/>
+        <line x1="28.5" y1="9.5" x2="32" y2="6"/>
+        <line x1="11.5" y1="26.5" x2="8" y2="30"/>
+      </svg>
+      <span class="temp">28°</span>
+      <span>晴 · 上海</span>
+    </div>
+    <span>📅 6月24日 周三</span>
+  </div>
+
+  <!-- 主视觉：衣橱图标大插图 -->
+  <div class="wardrobe-icon-hero">
+    <svg class="wardrobe-hero-svg" viewBox="0 0 350 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- 大衣橱 -->
+      <rect x="130" y="14" width="90" height="82" rx="6" stroke="#5c3d2e" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="175" y1="14" x2="175" y2="96" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round"/>
+      <!-- 左门把手 -->
+      <ellipse cx="165" cy="56" rx="4" ry="5" fill="#d4956a" stroke="none"/>
+      <!-- 右门把手 -->
+      <ellipse cx="185" cy="56" rx="4" ry="5" fill="#d4956a" stroke="none"/>
+      <!-- 左门内部挂衣 -->
+      <line x1="138" y1="24" x2="170" y2="24" stroke="#a4c8d8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M144 24 v12 a4 4 0 0 0 8 0 v-12" stroke="#a4c8d8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M156 24 v12 a4 4 0 0 0 8 0 v-12" stroke="#e8c850" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <!-- 右门内部叠放 -->
+      <rect x="180" y="62" width="34" height="14" rx="3" stroke="#d4956a" stroke-width="1.5" fill="none"/>
+      <rect x="180" y="78" width="34" height="14" rx="3" stroke="#e8c850" stroke-width="1.5" fill="none"/>
+      <!-- 左边小图标组 -->
+      <!-- 连衣裙 -->
+      <g transform="translate(50, 22)" stroke="#5c3d2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M14 2 v8 a6 6 0 0 1 -12 0 v-3"/>
+        <path d="M2 10 l3 18 l4-14 l4 14 l3-18"/>
+      </g>
+      <!-- 鞋子 -->
+      <g transform="translate(60, 68)" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" fill="none">
+        <path d="M4 14 c2-6 10-6 12-1 l4 1 c0 5-6 6-8 4"/>
+        <path d="M22 14 c2-6 10-6 12-1 l2 1 c0 5-5 6-8 4"/>
+      </g>
+      <!-- T恤 -->
+      <g transform="translate(16, 50)" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M8 2 v6 l-6 8 l4 12 h12 l4-12 l-6-8 v-6"/>
+        <path d="M8 2 c0 4 4 5 8 0"/>
+      </g>
+      <!-- 右侧 帽子 -->
+      <g transform="translate(270, 28)" stroke="#5c3d2e" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <ellipse cx="20" cy="14" rx="18" ry="4"/>
+        <path d="M8 14 c0-10 24-10 24 0"/>
+        <rect x="10" y="6" width="20" height="8" rx="3"/>
+      </g>
+      <!-- 右侧 包包 -->
+      <g transform="translate(272, 58)" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <rect x="4" y="8" width="24" height="16" rx="5"/>
+        <path d="M10 8 c0-6 12-6 12 0"/>
+        <line x1="14" y1="16" x2="18" y2="16" stroke-width="1.5"/>
+      </g>
+      <!-- 虚线连接 -->
+      <path d="M115 55 q-8 0 -8-8 v-10" stroke="#d4c4a0" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+      <path d="M115 70 q-8 0 -8 8 v5" stroke="#d4c4a0" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+      <path d="M230 40 q8 0 8-5" stroke="#d4c4a0" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+      <path d="M230 68 q8 0 8 2" stroke="#d4c4a0" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>
+      <!-- 小星光 -->
+      <text x="42" y="18" font-size="10" opacity="0.6">✦</text>
+      <text x="258" y="22" font-size="8" opacity="0.5">✧</text>
+      <text x="108" y="40" font-size="8" opacity="0.5">✦</text>
+      <text x="240" y="56" font-size="7" opacity="0.4">✧</text>
+    </svg>
+  </div>
+
+  <!-- 快捷分类 -->
+  <div class="quick-categories">
+    <div class="cat-pill">
+      <div class="cat-circle active">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="6" width="28" height="28" rx="4"/>
+          <path d="M12 6 v28 M28 6 v28"/>
+          <circle cx="19" cy="18" r="2" fill="#5c3d2e" stroke="none"/>
+          <circle cx="19" cy="26" r="2" fill="#5c3d2e" stroke="none"/>
+        </svg>
+      </div>
+      <span>全部</span>
+    </div>
+    <div class="cat-pill">
+      <div class="cat-circle">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 6 v6 l-6 8 l6 12 h16 l6-12 l-6-8 v-6"/>
+          <path d="M14 6 c0 6 6 8 12 0"/>
+        </svg>
+      </div>
+      <span>上装</span>
+    </div>
+    <div class="cat-pill">
+      <div class="cat-circle">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="8" width="20" height="24" rx="3"/>
+          <line x1="20" y1="8" x2="20" y2="32"/>
+          <path d="M12 16 h6 M22 16 h6"/>
+        </svg>
+      </div>
+      <span>下装</span>
+    </div>
+    <div class="cat-pill">
+      <div class="cat-circle">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 6 v6 l-4 8 l6 12 h12 l6-12 l-4-8 v-6"/>
+          <path d="M14 6 c0 6 6 8 12 0"/>
+        </svg>
+      </div>
+      <span>裙装</span>
+    </div>
+    <div class="cat-pill">
+      <div class="cat-circle">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 26 c4-10 20-10 24 0"/>
+          <ellipse cx="20" cy="16" rx="10" ry="5"/>
+          <rect x="10" y="9" width="20" height="8" rx="4"/>
+        </svg>
+      </div>
+      <span>配饰</span>
+    </div>
+  </div>
+
+  <!-- 今日推荐搭配 -->
+  <div class="section-title">
+    <h3>🌟 今日推荐</h3>
+    <span>查看全部 →</span>
+  </div>
+  <div class="outfit-scroll">
+    <div class="outfit-card">
+      <div class="outfit-img-placeholder">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 夏日通勤 -->
+          <rect x="30" y="8" width="40" height="14" rx="5" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <path d="M35 22 v8 l-6 16 h42 l-6-16 v-8" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <path d="M30 46 l10 10 h20 l10-10" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <line x1="35" y1="38" x2="35" y2="46" stroke="#5c3d2e" stroke-width="2"/>
+          <line x1="65" y1="38" x2="65" y2="46" stroke="#5c3d2e" stroke-width="2"/>
+          <!-- 点缀色 -->
+          <circle cx="50" cy="54" r="3" fill="#a4c8d8" opacity="0.5"/>
+          <circle cx="42" cy="60" r="2" fill="#e8c850" opacity="0.4"/>
+          <circle cx="58" cy="60" r="2" fill="#e8c850" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="outfit-info">
+        <div class="label">夏日通勤</div>
+        <div class="sub">白衬衫 + 卡其裤</div>
+        <div class="outfit-tags">
+          <span class="tag tag-occasion">通勤</span>
+          <span class="tag tag-season">☀️ 夏</span>
+        </div>
+      </div>
+    </div>
+    <div class="outfit-card">
+      <div class="outfit-img-placeholder">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 休闲周末 -->
+          <rect x="28" y="8" width="44" height="12" rx="6" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <path d="M32 20 v6 c0 4 16 4 16 0 v-6" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <rect x="28" y="30" width="44" height="30" rx="4" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <line x1="50" y1="30" x2="50" y2="60" stroke="#5c3d2e" stroke-width="2"/>
+          <!-- 口袋装饰 -->
+          <rect x="34" y="42" width="10" height="8" rx="2" stroke="#d4956a" stroke-width="1.3" fill="none"/>
+          <rect x="56" y="42" width="10" height="8" rx="2" stroke="#d4956a" stroke-width="1.3" fill="none"/>
+          <!-- 蓝色点缀 -->
+          <line x1="42" y1="24" x2="58" y2="24" stroke="#a4c8d8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="outfit-info">
+        <div class="label">休闲周末</div>
+        <div class="sub">条纹T + 牛仔裤</div>
+        <div class="outfit-tags">
+          <span class="tag tag-occasion">休闲</span>
+          <span class="tag tag-season">☀️ 夏</span>
+        </div>
+      </div>
+    </div>
+    <div class="outfit-card">
+      <div class="outfit-img-placeholder">
+        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 甜美约会 -->
+          <rect x="32" y="4" width="36" height="10" rx="4" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <path d="M28 14 c6 10 38 10 44 0" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <path d="M30 20 a22 22 0 0 0 40 0" stroke="#d4956a" stroke-width="1.8" fill="none" stroke-dasharray="3 3"/>
+          <path d="M30 20 l-2 40 h44 l-2-40" stroke="#5c3d2e" stroke-width="2" fill="none"/>
+          <!-- 碎花点 -->
+          <circle cx="40" cy="40" r="1.5" fill="#d4956a"/>
+          <circle cx="50" cy="44" r="1.5" fill="#e8c850"/>
+          <circle cx="58" cy="38" r="1.5" fill="#a4c8d8"/>
+          <circle cx="44" cy="50" r="1.5" fill="#a4c8d8"/>
+          <circle cx="54" cy="52" r="1.5" fill="#d4956a"/>
+        </svg>
+      </div>
+      <div class="outfit-info">
+        <div class="label">甜美约会</div>
+        <div class="sub">碎花裙 + 凉鞋</div>
+        <div class="outfit-tags">
+          <span class="tag tag-occasion">约会</span>
+          <span class="tag tag-season">🌸 春</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 我的衣橱单品 -->
+  <div class="section-title">
+    <h3>👗 衣橱单品</h3>
+    <span>管理 →</span>
+  </div>
+  <div class="wardrobe-grid">
+    <div class="item-card">
+      <div class="item-icon">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8 v6 l-6 8 l4 14 h16 l4-14 l-6-8 v-6"/>
+          <path d="M16 8 c0 5 6 7 12 0"/>
+        </svg>
+      </div>
+      <span>T恤</span>
+      <span class="item-count">12件</span>
+    </div>
+    <div class="item-card">
+      <div class="item-icon">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="10" width="20" height="24" rx="3"/>
+          <line x1="22" y1="10" x2="22" y2="34"/>
+        </svg>
+      </div>
+      <span>裤子</span>
+      <span class="item-count">8件</span>
+    </div>
+    <div class="item-card">
+      <div class="item-icon">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 8 v6 l-6 8 l6 14 h12 l6-14 l-6-8 v-6"/>
+          <path d="M16 8 c0 5 6 7 12 0"/>
+        </svg>
+      </div>
+      <span>裙子</span>
+      <span class="item-count">5件</span>
+    </div>
+    <div class="item-card">
+      <div class="item-icon">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="14" width="28" height="18" rx="4"/>
+          <path d="M14 6 v8 h16 v-8"/>
+          <line x1="14" y1="6" x2="14" y2="6"/>
+          <line x1="30" y1="6" x2="30" y2="6"/>
+        </svg>
+      </div>
+      <span>外套</span>
+      <span class="item-count">6件</span>
+    </div>
+    <div class="item-card">
+      <div class="item-icon">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 30 c4-12 20-12 24 0"/>
+          <ellipse cx="22" cy="18" rx="10" ry="5"/>
+        </svg>
+      </div>
+      <span>鞋子</span>
+      <span class="item-count">10双</span>
+    </div>
+    <div class="item-card">
+      <div class="item-icon">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="10" y="14" width="24" height="18" rx="6"/>
+          <path d="M16 8 c0-6 12-6 12 0"/>
+          <line x1="18" y1="22" x2="26" y2="22" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <span>包包</span>
+      <span class="item-count">4个</span>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="bottom-nav">
+    <div class="nav-item active">
+      <svg viewBox="0 0 28 28" fill="none" stroke="#5c3d2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="4" width="20" height="20" rx="3"/>
+        <line x1="10" y1="4" x2="10" y2="24"/>
+        <line x1="18" y1="4" x2="18" y2="24"/>
+        <circle cx="7" cy="12" r="1.2" fill="#5c3d2e" stroke="none"/>
+        <circle cx="7" cy="18" r="1.2" fill="#5c3d2e" stroke="none"/>
+      </svg>
+      <span>衣橱</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 28 28" fill="none" stroke="#a09070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="10" r="6"/>
+        <path d="M6 22 l6-6 l4 4 l6-8"/>
+      </svg>
+      <span>搭配</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 28 28" fill="none" stroke="#a09070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="6" width="20" height="18" rx="2"/>
+        <line x1="4" y1="12" x2="24" y2="12"/>
+        <line x1="14" y1="12" x2="14" y2="24"/>
+      </svg>
+      <span>日历</span>
+    </div>
+    <div class="nav-item">
+      <svg viewBox="0 0 28 28" fill="none" stroke="#a09070" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="14" r="10"/>
+        <circle cx="14" cy="10" r="3"/>
+        <path d="M14 13 v-3"/>
+        <path d="M8 22 c4-6 8-6 12 0"/>
+      </svg>
+      <span>我的</span>
+    </div>
+  </div>
+
+  <div class="home-indicator"></div>
+
+</div>
+
+</body>
+</html>

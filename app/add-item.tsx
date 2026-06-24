@@ -101,14 +101,14 @@ export default function AddItemScreen() {
                 placeholder={t('item.namePlaceholder')}
                 placeholderTextColor={theme.colors.textTertiary}
                 style={{
-                  backgroundColor: theme.colors.surface,
+                  backgroundColor: theme.colors.card,
                   borderRadius: theme.radii.md,
                   paddingHorizontal: theme.spacing.lg,
                   paddingVertical: theme.spacing.md + 2,
                   fontSize: 16,
                   color: theme.colors.textPrimary,
-                  borderWidth: 0.5,
-                  borderColor: theme.colors.borderLight,
+                  borderWidth: 1.5,
+                  borderColor: theme.colors.border,
                 }}
               />
             </View>
@@ -127,9 +127,9 @@ export default function AddItemScreen() {
                       alignItems: 'center',
                       paddingVertical: theme.spacing.md,
                       borderRadius: theme.radii.md,
-                      backgroundColor: category === cat.key ? theme.colors.accentLight : theme.colors.surface,
-                      borderWidth: 1.5,
-                      borderColor: category === cat.key ? theme.colors.accent : theme.colors.borderLight,
+                      backgroundColor: category === cat.key ? theme.colors.accentLight : theme.colors.card,
+                      borderWidth: 2,
+                      borderColor: category === cat.key ? theme.colors.accentDark : theme.colors.border,
                     }}
                   >
                     <CategoryIcon category={cat.key} size={20} color={category === cat.key ? theme.colors.accent : theme.colors.textTertiary} />

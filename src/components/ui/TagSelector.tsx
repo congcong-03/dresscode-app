@@ -70,7 +70,7 @@ export function TagSelector({ selected, onChange }: TagSelectorProps) {
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                backgroundColor: isSelected ? tag.color + '20' : theme.colors.surface,
+                backgroundColor: isSelected ? tag.color + '20' : theme.colors.card,
                 paddingHorizontal: theme.spacing.md,
                 paddingVertical: theme.spacing.sm,
                 borderRadius: theme.radii.full,
@@ -129,7 +129,7 @@ export function TagSelector({ selected, onChange }: TagSelectorProps) {
             flexDirection: 'row',
             alignItems: 'center',
             gap: theme.spacing.sm,
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.card,
             borderRadius: theme.radii.md,
             paddingHorizontal: theme.spacing.md,
             paddingVertical: theme.spacing.sm,

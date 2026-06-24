@@ -26,7 +26,7 @@ export function WearButton({ onPress, disabled = false, wearCount }: WearButtonP
       onPress={handlePress}
       disabled={disabled}
       style={{
-        backgroundColor: disabled ? theme.colors.surface : theme.colors.accent,
+        backgroundColor: disabled ? theme.colors.surfaceSecondary : theme.colors.accentDark,
         borderRadius: theme.radii.full,
         paddingVertical: theme.spacing.lg,
         paddingHorizontal: theme.spacing.xxxl,

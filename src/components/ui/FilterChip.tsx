@@ -15,19 +15,19 @@ export function FilterChip({ label, selected, onPress }: FilterChipProps) {
     <Pressable
       onPress={onPress}
       style={{
-        backgroundColor: selected ? theme.colors.accent : theme.colors.surface,
-        paddingHorizontal: theme.spacing.md,
-        paddingVertical: theme.spacing.xs + 2,
-        borderRadius: theme.radii.full,
-        borderWidth: 1,
-        borderColor: selected ? theme.colors.accent : theme.colors.borderLight,
+        backgroundColor: selected ? theme.colors.accent : theme.colors.card,
+        paddingHorizontal: theme.spacing.lg,
+        paddingVertical: theme.spacing.sm + 2,
+        borderRadius: theme.radii.xl,
+        borderWidth: 1.5,
+        borderColor: selected ? theme.colors.accentDark : theme.colors.border,
       }}
     >
       <Text
         style={{
           fontSize: 13,
-          fontWeight: selected ? '600' : '400',
-          color: selected ? '#FFFFFF' : theme.colors.textSecondary,
+          fontWeight: selected ? '700' : '500',
+          color: selected ? '#FFFCF5' : theme.colors.textSecondary,
         }}
       >
         {label}

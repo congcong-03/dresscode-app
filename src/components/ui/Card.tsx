@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
+import { View, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useTheme } from '../../providers/ThemeProvider';
 
@@ -19,7 +19,7 @@ export function Card({ children, style, translucent = false, padding }: CardProp
     return (
       <BlurView
         tint={colors.blurTint}
-        intensity={20}
+        intensity={30}
         style={[
           {
             borderRadius: radii.lg,
@@ -49,7 +49,7 @@ export function Card({ children, style, translucent = false, padding }: CardProp
           backgroundColor: colors.card,
           borderRadius: radii.lg,
           padding: p,
-          borderWidth: 0.5,
+          borderWidth: 1.5,
           borderColor: colors.borderLight,
         },
         shadows.card,

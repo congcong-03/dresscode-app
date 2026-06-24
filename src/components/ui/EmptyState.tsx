@@ -33,16 +33,19 @@ export function EmptyState({
     >
       <View
         style={{
-          width: 80,
-          height: 80,
-          borderRadius: 40,
-          backgroundColor: theme.colors.accentLight,
+          width: 90,
+          height: 90,
+          borderRadius: theme.radii.xl,
+          backgroundColor: theme.colors.surfaceSecondary,
           alignItems: 'center',
           justifyContent: 'center',
           marginBottom: theme.spacing.xl,
+          borderWidth: 1.5,
+          borderColor: theme.colors.border,
+          borderStyle: 'dashed',
         }}
       >
-        <Ionicons name={icon} size={36} color={theme.colors.accent} />
+        <Ionicons name={icon} size={40} color={theme.colors.textTertiary} />
       </View>
       <Text
         style={[

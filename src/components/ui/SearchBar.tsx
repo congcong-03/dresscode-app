@@ -17,12 +17,12 @@ export function SearchBar({ value, onChangeText, placeholder }: SearchBarProps) 
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: theme.colors.surface,
-        borderRadius: theme.radii.md,
-        paddingHorizontal: theme.spacing.md,
-        height: 40,
-        borderWidth: 0.5,
-        borderColor: theme.colors.borderLight,
+        backgroundColor: theme.colors.card,
+        borderRadius: theme.radii.xl,
+        paddingHorizontal: theme.spacing.lg,
+        height: 44,
+        borderWidth: 1.5,
+        borderColor: theme.colors.border,
       }}
     >
       <Ionicons name="search" size={18} color={theme.colors.textTertiary} />

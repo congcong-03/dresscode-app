@@ -20,15 +20,21 @@ export function MostWornList({ data }: MostWornListProps) {
             flexDirection: 'row',
             alignItems: 'center',
             paddingVertical: theme.spacing.sm,
+            paddingHorizontal: theme.spacing.md,
+            marginBottom: theme.spacing.xs,
             gap: theme.spacing.md,
+            backgroundColor: theme.colors.card,
+            borderRadius: theme.radii.md,
+            borderWidth: 1,
+            borderColor: theme.colors.borderLight,
           }}
         >
           <Text
             style={{
-              width: 20,
+              width: 22,
               fontSize: 13,
-              fontWeight: '600',
-              color: index < 3 ? '#FF9500' : theme.colors.textSecondary,
+              fontWeight: '700',
+              color: index < 3 ? theme.colors.warning : theme.colors.textSecondary,
               textAlign: 'center',
             }}
           >
@@ -37,10 +43,10 @@ export function MostWornList({ data }: MostWornListProps) {
 
           <View
             style={{
-              width: 40,
-              height: 40,
-              borderRadius: 10,
-              backgroundColor: theme.colors.surface,
+              width: 42,
+              height: 42,
+              borderRadius: theme.radii.md,
+              backgroundColor: theme.colors.surfaceSecondary,
               overflow: 'hidden',
             }}
           >
@@ -55,33 +61,37 @@ export function MostWornList({ data }: MostWornListProps) {
 
           <View style={{ flex: 1 }}>
             <Text
-              style={[theme.typography.caption, { fontWeight: '500', color: theme.colors.textPrimary }]}
+              style={[theme.typography.caption, { fontWeight: '600', color: theme.colors.textPrimary }]}
               numberOfLines={1}
             >
               {item.name}
             </Text>
-            <Text style={[theme.typography.label, { color: theme.colors.textTertiary }]}>
-              {item.wear_count} 次 · {item.wear_percentage}%
-            </Text>
-          </View>
-
-          {/* Progress bar */}
-          <View
-            style={{
-              width: 60,
-              height: 4,
-              backgroundColor: theme.colors.surfaceSecondary,
-              borderRadius: 2,
-            }}
-          >
-            <View
-              style={{
-                height: '100%',
-                width: `${Math.min(item.wear_percentage, 100)}%`,
-                backgroundColor: '#FF9500',
-                borderRadius: 2,
-              }}
-            />
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 2, gap: theme.spacing.xs }}>
+              <Text style={[theme.typography.label, { color: theme.colors.textTertiary }]}>
+                {item.wear_count} 次
+              </Text>
+              {/* Progress bar */}
+              <View
+                style={{
+                  flex: 1,
+                  height: 4,
+                  backgroundColor: theme.colors.surfaceSecondary,
+                  borderRadius: 2,
+                }}
+              >
+                <View
+                  style={{
+                    height: '100%',
+                    width: `${Math.min(item.wear_percentage, 100)}%`,
+                    backgroundColor: theme.colors.warning,
+                    borderRadius: 2,
+                  }}
+                />
+              </View>
+              <Text style={[theme.typography.label, { color: theme.colors.textTertiary }]}>
+                {item.wear_percentage}%
+              </Text>
+            </View>
           </View>
         </View>
       ))}

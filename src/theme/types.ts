@@ -1,6 +1,6 @@
 import { TextStyle } from 'react-native';
 
-export type ThemeName = 'white' | 'dark' | 'pink';
+export type ThemeName = 'warm' | 'white' | 'dark' | 'pink';
 
 export interface ThemeColors {
   background: string;

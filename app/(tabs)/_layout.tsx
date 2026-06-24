@@ -12,37 +12,49 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.accent,
+        tabBarActiveTintColor: theme.colors.textPrimary,
         tabBarInactiveTintColor: theme.colors.textTertiary,
         tabBarStyle: {
           position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
+          bottom: 12,
+          left: 20,
+          right: 20,
           backgroundColor: 'transparent',
           borderTopWidth: 0,
-          elevation: 0,
+          borderRadius: theme.radii.xl,
+          height: 60,
+          paddingBottom: 4,
+          paddingTop: 4,
+          shadowColor: theme.shadows.elevated.shadowColor,
+          shadowOffset: theme.shadows.elevated.shadowOffset,
+          shadowOpacity: theme.shadows.elevated.shadowOpacity,
+          shadowRadius: theme.shadows.elevated.shadowRadius,
+          elevation: theme.shadows.elevated.elevation,
         },
         tabBarBackground: () => (
           <BlurView
             tint={theme.colors.blurTint}
-            intensity={80}
+            intensity={85}
             style={{
               position: 'absolute',
               top: 0,
               left: 0,
               right: 0,
               bottom: 0,
-              borderTopWidth: 0.5,
-              borderTopColor: theme.colors.tabBarBorder,
+              borderRadius: theme.radii.xl,
+              borderWidth: 1,
+              borderColor: theme.colors.border,
             }}
           />
         ),
         tabBarLabelStyle: {
           fontSize: 10,
-          fontWeight: '500',
-          marginTop: -4,
-          marginBottom: 4,
+          fontWeight: '600',
+          marginTop: -2,
+          marginBottom: 2,
+        },
+        tabBarIconStyle: {
+          marginTop: 2,
         },
       }}
     >
@@ -51,7 +63,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.home'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" size={size} color={color} />
+            <Ionicons name="home" size={size} color={color} />
           ),
         }}
       />
@@ -60,7 +72,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.wardrobe'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="shirt-outline" size={size} color={color} />
+            <Ionicons name="shirt" size={size} color={color} />
           ),
         }}
       />
@@ -69,7 +81,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.outfits'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="grid-outline" size={size} color={color} />
+            <Ionicons name="grid" size={size} color={color} />
           ),
         }}
       />
@@ -78,7 +90,7 @@ export default function TabLayout() {
         options={{
           title: t('tabs.stats'),
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="stats-chart-outline" size={size} color={color} />
+            <Ionicons name="stats-chart" size={size} color={color} />
           ),
         }}
       />

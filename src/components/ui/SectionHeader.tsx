@@ -26,7 +26,7 @@ export function SectionHeader({ title, actionLabel, onAction }: SectionHeaderPro
       </Text>
       {actionLabel && onAction && (
         <Pressable onPress={onAction}>
-          <Text style={[theme.typography.caption, { color: theme.colors.accent }]}>
+          <Text style={[theme.typography.caption, { color: theme.colors.accentDark, fontWeight: '600' }]}>
             {actionLabel}
           </Text>
         </Pressable>

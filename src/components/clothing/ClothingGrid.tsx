@@ -68,10 +68,11 @@ export function ClothingGrid({
       contentContainerStyle={{
         padding: padding,
         gap,
+        paddingBottom: 100,
       }}
       columnWrapperStyle={numColumns > 1 ? { gap } : undefined}
       showsVerticalScrollIndicator={false}
-      renderItem={({ item, index }) => (
+      renderItem={({ item }) => (
         <View style={{ width: cardWidth }}>
           <ClothingCard
             item={item}

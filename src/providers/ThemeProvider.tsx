@@ -2,7 +2,7 @@ import React, { createContext, useContext, useMemo } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { Theme, themes } from '../theme';
 
-const ThemeContext = createContext<Theme>(themes.white);
+const ThemeContext = createContext<Theme>(themes.warm);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const themeName = useAppStore((s) => s.theme);

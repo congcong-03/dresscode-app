@@ -42,7 +42,7 @@ export function ImagePicker({ imageUri, onImagePicked }: ImagePickerProps) {
             aspectRatio: 3 / 4,
             borderRadius: theme.radii.lg,
             overflow: 'hidden',
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.surfaceSecondary,
           }}
         >
           <Image source={{ uri: imageUri }} style={{ width: '100%', height: '100%' }} />
@@ -70,7 +70,7 @@ export function ImagePicker({ imageUri, onImagePicked }: ImagePickerProps) {
             borderStyle: 'dashed',
             alignItems: 'center',
             justifyContent: 'center',
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.surfaceSecondary,
           }}
         >
           <Ionicons name="camera-outline" size={40} color={theme.colors.textTertiary} />

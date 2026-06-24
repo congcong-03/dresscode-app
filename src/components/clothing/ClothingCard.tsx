@@ -18,7 +18,6 @@ interface ClothingCardProps {
 
 export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardProps) {
   const theme = useTheme();
-  const { t } = useTranslation();
   const isSmall = size === 'small';
 
   const blurhash = 'L5H2EC=PM+yV0g-mq.wG9c010J{}I';
@@ -31,6 +30,13 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
         borderRadius: theme.radii.lg,
         backgroundColor: theme.colors.card,
         overflow: 'hidden',
+        borderWidth: 1.5,
+        borderColor: theme.colors.borderLight,
+        shadowColor: theme.shadows.card.shadowColor,
+        shadowOffset: theme.shadows.card.shadowOffset,
+        shadowOpacity: theme.shadows.card.shadowOpacity,
+        shadowRadius: theme.shadows.card.shadowRadius,
+        elevation: theme.shadows.card.elevation,
       }}
     >
       <View>
@@ -38,7 +44,7 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
         <View
           style={{
             aspectRatio: isSmall ? 1 : 3 / 4,
-            backgroundColor: theme.colors.surface,
+            backgroundColor: theme.colors.surfaceSecondary,
           }}
         >
           {item.image_url ? (
@@ -57,7 +63,7 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
                 justifyContent: 'center',
               }}
             >
-              <CategoryIcon category={item.category} size={32} color={theme.colors.textTertiary} />
+              <CategoryIcon category={item.category} size={36} color={theme.colors.textTertiary} />
             </View>
           )}
 
@@ -66,19 +72,19 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
             <View
               style={{
                 position: 'absolute',
-                top: theme.spacing.xs,
-                right: theme.spacing.xs,
-                backgroundColor: 'rgba(0,0,0,0.55)',
-                borderRadius: theme.radii.full,
-                paddingHorizontal: theme.spacing.sm,
-                paddingVertical: 2,
+                top: theme.spacing.sm,
+                right: theme.spacing.sm,
+                backgroundColor: 'rgba(92,61,46,0.7)',
+                borderRadius: theme.radii.md,
+                paddingHorizontal: theme.spacing.sm + 2,
+                paddingVertical: 3,
                 flexDirection: 'row',
                 alignItems: 'center',
-                gap: 2,
+                gap: 3,
               }}
             >
-              <Ionicons name="footsteps" size={10} color="#FFF" />
-              <Text style={{ color: '#FFF', fontSize: 10, fontWeight: '600' }}>
+              <Ionicons name="footsteps" size={11} color="#FFF" />
+              <Text style={{ color: '#FFF', fontSize: 11, fontWeight: '700' }}>
                 {item.wear_count}
               </Text>
             </View>
@@ -86,14 +92,14 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
         </View>
 
         {/* Info */}
-        <View style={{ padding: isSmall ? theme.spacing.sm : theme.spacing.md }}>
+        <View style={{ padding: isSmall ? theme.spacing.sm + 2 : theme.spacing.md }}>
           <Text
             style={[
               theme.typography.caption,
               {
-                fontWeight: '600',
+                fontWeight: '700',
                 color: theme.colors.textPrimary,
-                marginBottom: 2,
+                marginBottom: 3,
               },
             ]}
             numberOfLines={1}
@@ -118,7 +124,7 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
               )}
 
               {/* Price */}
-              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: theme.spacing.xs }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: theme.spacing.sm }}>
                 <CategoryIcon category={item.category} size={12} color={theme.colors.textTertiary} />
                 {item.price != null && (
                   <Text
@@ -127,6 +133,7 @@ export function ClothingCard({ item, onPress, size = 'medium' }: ClothingCardPro
                       {
                         color: theme.colors.textSecondary,
                         marginLeft: theme.spacing.xs,
+                        fontWeight: '500',
                       },
                     ]}
                   >

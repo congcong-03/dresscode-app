@@ -64,21 +64,21 @@ export default function WardrobeScreen() {
           paddingBottom: theme.spacing.md,
         }}
       >
-        <Text style={[theme.typography.title, { color: theme.colors.textPrimary }]}>
+        <Text style={[theme.typography.title, { color: theme.colors.textPrimary, fontFamily: 'ZCOOLKuaiLe' }]}>
           {t('wardrobe.title')}
         </Text>
         <AnimatedPressable
           onPress={() => router.push('/add-item')}
           style={{
-            width: 36,
-            height: 36,
-            borderRadius: 18,
+            width: 38,
+            height: 38,
+            borderRadius: theme.radii.lg,
             backgroundColor: theme.colors.accent,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Ionicons name="add" size={22} color="#FFF" />
+          <Ionicons name="add" size={22} color="#FFFCF5" />
         </AnimatedPressable>
       </View>
 
@@ -98,7 +98,7 @@ export default function WardrobeScreen() {
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.lg,
           gap: theme.spacing.sm,
-          marginBottom: theme.spacing.xs,
+          marginBottom: theme.spacing.sm,
         }}
       >
         <FilterChip

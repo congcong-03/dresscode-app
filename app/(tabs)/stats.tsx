@@ -10,6 +10,7 @@ import { SectionHeader } from '../../src/components/ui/SectionHeader';
 import { EmptyState } from '../../src/components/ui/EmptyState';
 import { Card } from '../../src/components/ui/Card';
 import { formatPrice } from '../../src/utils/formatters';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function StatsScreen() {
   const theme = useTheme();
@@ -35,7 +36,7 @@ export default function StatsScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
         {/* Header */}
         <View style={{ paddingHorizontal: theme.spacing.xxl, paddingTop: theme.spacing.lg, paddingBottom: theme.spacing.xl }}>
-          <Text style={[theme.typography.title, { color: theme.colors.textPrimary }]}>
+          <Text style={[theme.typography.title, { color: theme.colors.textPrimary, fontFamily: 'ZCOOLKuaiLe' }]}>
             {t('stats.title')}
           </Text>
         </View>
@@ -44,15 +45,42 @@ export default function StatsScreen() {
         {summary && (
           <View style={{ paddingHorizontal: theme.spacing.lg, marginBottom: theme.spacing.xl }}>
             <Card>
-              <Text style={[theme.typography.caption, { color: theme.colors.textSecondary, marginBottom: theme.spacing.xs }]}>
-                {t('stats.wardrobeValue')}
-              </Text>
-              <Text style={[theme.typography.statNumber, { color: theme.colors.textPrimary }]}>
-                {formatPrice(summary.total_value)}
-              </Text>
-              <Text style={[theme.typography.caption, { color: theme.colors.textTertiary, marginTop: theme.spacing.xs }]}>
-                {summary.total_items} 件单品 · {summary.total_wears} 次穿着
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <View>
+                  <Text style={[theme.typography.caption, { color: theme.colors.textSecondary, marginBottom: theme.spacing.xs }]}>
+                    {t('stats.wardrobeValue')}
+                  </Text>
+                  <Text style={[theme.typography.statNumber, { color: theme.colors.textPrimary }]}>
+                    {formatPrice(summary.total_value)}
+                  </Text>
+                </View>
+                <View
+                  style={{
+                    width: 56,
+                    height: 56,
+                    borderRadius: theme.radii.lg,
+                    backgroundColor: theme.colors.accentLight,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Ionicons name="wallet" size={26} color={theme.colors.accentDark} />
+                </View>
+              </View>
+              <View style={{ flexDirection: 'row', marginTop: theme.spacing.md, gap: theme.spacing.xxl }}>
+                <View>
+                  <Text style={[theme.typography.subtitle, { color: theme.colors.textPrimary }]}>
+                    {summary.total_items}
+                  </Text>
+                  <Text style={[theme.typography.label, { color: theme.colors.textTertiary }]}>件单品</Text>
+                </View>
+                <View>
+                  <Text style={[theme.typography.subtitle, { color: theme.colors.textPrimary }]}>
+                    {summary.total_wears}
+                  </Text>
+                  <Text style={[theme.typography.label, { color: theme.colors.textTertiary }]}>次穿着</Text>
+                </View>
+              </View>
             </Card>
           </View>
         )}
@@ -60,7 +88,7 @@ export default function StatsScreen() {
         {/* Cost Per Wear Ranking */}
         {costPerWear.length > 0 && (
           <View style={{ marginBottom: theme.spacing.xl }}>
-            <SectionHeader title={t('stats.costPerWear')} />
+            <SectionHeader title={`📊 ${t('stats.costPerWear')}`} />
             <CostPerWearChart data={costPerWear} />
           </View>
         )}
@@ -68,7 +96,7 @@ export default function StatsScreen() {
         {/* Category Distribution */}
         {categoryDist.length > 0 && (
           <View style={{ marginBottom: theme.spacing.xl }}>
-            <SectionHeader title={t('stats.categoryDistribution')} />
+            <SectionHeader title={`🏷️ ${t('stats.categoryDistribution')}`} />
             <View style={{ paddingHorizontal: theme.spacing.lg }}>
               {categoryDist.map((cat) => (
                 <View
@@ -77,17 +105,23 @@ export default function StatsScreen() {
                     flexDirection: 'row',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    paddingVertical: theme.spacing.sm,
+                    paddingVertical: theme.spacing.md,
+                    paddingHorizontal: theme.spacing.lg,
+                    backgroundColor: theme.colors.card,
+                    borderRadius: theme.radii.md,
+                    marginBottom: theme.spacing.sm,
+                    borderWidth: 1,
+                    borderColor: theme.colors.borderLight,
                   }}
                 >
-                  <Text style={[theme.typography.caption, { color: theme.colors.textPrimary }]}>
+                  <Text style={[theme.typography.caption, { color: theme.colors.textPrimary, fontWeight: '600' }]}>
                     {t(`categories.${cat.category}`)}
                   </Text>
                   <View style={{ flexDirection: 'row', gap: theme.spacing.lg }}>
                     <Text style={[theme.typography.caption, { color: theme.colors.textSecondary }]}>
                       {cat.count} 件
                     </Text>
-                    <Text style={[theme.typography.caption, { color: theme.colors.accent, fontWeight: '600' }]}>
+                    <Text style={[theme.typography.caption, { color: theme.colors.accentDark, fontWeight: '700' }]}>
                       {formatPrice(cat.total_value)}
                     </Text>
                   </View>
@@ -100,7 +134,7 @@ export default function StatsScreen() {
         {/* Most Worn */}
         {mostWorn.length > 0 && (
           <View style={{ marginBottom: theme.spacing.xl }}>
-            <SectionHeader title={t('stats.mostWorn')} />
+            <SectionHeader title={`👑 ${t('stats.mostWorn')}`} />
             <MostWornList data={mostWorn} />
           </View>
         )}
