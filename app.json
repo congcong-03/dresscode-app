@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "衣橱管理",
+    "slug": "wardrobe-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "wardrobeapp",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.wardrobe.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "name": "衣橱管理",
+      "shortName": "衣橱",
+      "description": "你的私人衣橱管家 - 管理服装、鞋子、配饰、首饰",
+      "lang": "zh-CN",
+      "backgroundColor": "#FFFFFF",
+      "themeColor": "#FFFFFF",
+      "display": "standalone",
+      "orientation": "portrait",
+      "barStyle": "default",
+      "scope": "/",
+      "startUrl": "/"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-localization",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "衣橱管理需要访问您的相册以选择衣物照片"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "appName": "My Closet",
+  "appNameShort": "Closet",
+  "slogan": "Your Personal Wardrobe Manager",
+
+  "tabs": {
+    "home": "Home",
+    "wardrobe": "Wardrobe",
+    "outfits": "Outfits",
+    "stats": "Stats"
+  },
+
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "signInButton": "Sign In",
+    "signUpButton": "Create Account",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "signOut": "Sign Out",
+    "signOutConfirm": "Are you sure you want to sign out?",
+    "orSignInWith": "Or sign in with",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "passwordsNotMatch": "Passwords do not match"
+  },
+
+  "home": {
+    "title": "My Closet",
+    "greeting": "Hello",
+    "totalItems": "Total Items",
+    "totalValue": "Total Value",
+    "totalWears": "Total Wears",
+    "avgCostPerWear": "Avg Cost Per Wear",
+    "recentlyWorn": "Recently Worn",
+    "quickAdd": "Quick Add"
+  },
+
+  "wardrobe": {
+    "title": "Wardrobe",
+    "search": "Search items...",
+    "filter": "Filter",
+    "sort": "Sort",
+    "allCategories": "All",
+    "sortNewest": "Newest",
+    "sortMostWorn": "Most Worn",
+    "sortPriceHigh": "Price: High to Low",
+    "sortPriceLow": "Price: Low to High",
+    "emptyTitle": "Your wardrobe is empty",
+    "emptySubtitle": "Tap the button below to add your first item",
+    "addFirst": "Add Your First Item"
+  },
+
+  "item": {
+    "addTitle": "Add Item",
+    "editTitle": "Edit Item",
+    "name": "Name",
+    "namePlaceholder": "Enter item name",
+    "category": "Category",
+    "tags": "Tags / Dresscode",
+    "purchaseDate": "Purchase Date",
+    "price": "Price",
+    "pricePlaceholder": "Enter purchase price",
+    "notes": "Notes",
+    "notesPlaceholder": "Add notes...",
+    "imageTip": "Tap to upload image",
+    "save": "Save",
+    "delete": "Delete",
+    "deleteConfirm": "Are you sure you want to delete this item? This cannot be undone.",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "wearCount": "Times Worn",
+    "costPerWear": "Cost Per Wear",
+    "wearHistory": "Wear History",
+    "woreToday": "Wore Today",
+    "alreadyWornToday": "Already logged today",
+    "edit": "Edit",
+    "noImage": "No Image",
+    "neverWorn": "Never Worn",
+    "noPrice": "No Price Info",
+    "times": "times"
+  },
+
+  "categories": {
+    "clothing": "Clothing",
+    "shoes": "Shoes",
+    "accessories": "Accessories",
+    "jewelry": "Jewelry"
+  },
+
+  "tags": {
+    "casual": "Casual",
+    "formal": "Formal",
+    "sport": "Sport",
+    "party": "Party",
+    "business": "Business",
+    "home": "Home",
+    "date": "Date",
+    "travel": "Travel"
+  },
+
+  "stats": {
+    "title": "Statistics",
+    "costPerWear": "Cost Per Wear Ranking",
+    "categoryDistribution": "Category Distribution",
+    "mostWorn": "Most Worn",
+    "wardrobeValue": "Wardrobe Value",
+    "noData": "No Data",
+    "emptyTitle": "No Statistics Yet",
+    "emptySubtitle": "Add items and log wears to see your stats"
+  },
+
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "language": "Language",
+    "profile": "Profile",
+    "displayName": "Display Name",
+    "dataManagement": "Data Management",
+    "exportData": "Export Data",
+    "about": "About",
+    "version": "Version",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "done": "Done",
+    "back": "Back",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "noResults": "No results found",
+    "networkError": "Network error. Please check your connection and try again."
+  },
+
+  "outfits": {
+    "title": "Outfits",
+    "emptyTitle": "Outfits Coming Soon",
+    "emptySubtitle": "Stay tuned for outfit combination features"
+  }
+}

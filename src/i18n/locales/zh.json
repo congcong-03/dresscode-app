@@ -1,0 +1,151 @@
+{
+  "appName": "衣橱管理",
+  "appNameShort": "衣橱",
+  "slogan": "你的私人衣橱管家",
+
+  "tabs": {
+    "home": "首页",
+    "wardrobe": "衣柜",
+    "outfits": "搭配",
+    "stats": "统计"
+  },
+
+  "auth": {
+    "signIn": "登录",
+    "signUp": "注册",
+    "email": "邮箱",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "signInButton": "登录",
+    "signUpButton": "创建账号",
+    "noAccount": "还没有账号？",
+    "hasAccount": "已有账号？",
+    "signOut": "退出登录",
+    "signOutConfirm": "确定要退出登录吗？",
+    "orSignInWith": "或使用以下方式登录",
+    "emailPlaceholder": "请输入邮箱",
+    "passwordPlaceholder": "请输入密码",
+    "passwordMinLength": "密码至少6位",
+    "passwordsNotMatch": "两次密码不一致"
+  },
+
+  "home": {
+    "title": "我的衣橱",
+    "greeting": "你好",
+    "totalItems": "总单品数",
+    "totalValue": "衣柜总值",
+    "totalWears": "总穿着次数",
+    "avgCostPerWear": "平均单次花费",
+    "recentlyWorn": "最近穿着",
+    "quickAdd": "快速添加"
+  },
+
+  "wardrobe": {
+    "title": "衣柜",
+    "search": "搜索单品...",
+    "filter": "筛选",
+    "sort": "排序",
+    "allCategories": "全部分类",
+    "sortNewest": "最新添加",
+    "sortMostWorn": "穿着最多",
+    "sortPriceHigh": "价格从高到低",
+    "sortPriceLow": "价格从低到高",
+    "emptyTitle": "衣橱还是空的",
+    "emptySubtitle": "点击下方按钮添加你的第一件单品吧",
+    "addFirst": "添加第一件单品"
+  },
+
+  "item": {
+    "addTitle": "添加单品",
+    "editTitle": "编辑单品",
+    "name": "名称",
+    "namePlaceholder": "输入单品名称",
+    "category": "分类",
+    "tags": "标签 / Dresscode",
+    "purchaseDate": "购买日期",
+    "price": "价格",
+    "pricePlaceholder": "输入购买价格",
+    "notes": "备注",
+    "notesPlaceholder": "添加备注信息...",
+    "imageTip": "点击上传图片",
+    "save": "保存",
+    "delete": "删除",
+    "deleteConfirm": "确定要删除这件单品吗？此操作不可撤销。",
+    "cancel": "取消",
+    "confirm": "确定",
+    "wearCount": "穿着次数",
+    "costPerWear": "单次穿着成本",
+    "wearHistory": "穿着历史",
+    "woreToday": "今天穿了",
+    "alreadyWornToday": "今天已记录过",
+    "edit": "编辑",
+    "noImage": "暂无图片",
+    "neverWorn": "还没有穿过",
+    "noPrice": "无价格信息",
+    "times": "次"
+  },
+
+  "categories": {
+    "clothing": "服装",
+    "shoes": "鞋子",
+    "accessories": "配饰",
+    "jewelry": "首饰"
+  },
+
+  "tags": {
+    "casual": "休闲",
+    "formal": "正式",
+    "sport": "运动",
+    "party": "派对",
+    "business": "商务",
+    "home": "居家",
+    "date": "约会",
+    "travel": "旅行"
+  },
+
+  "stats": {
+    "title": "统计",
+    "costPerWear": "单次穿着成本排行",
+    "categoryDistribution": "分类分布",
+    "mostWorn": "最常穿排行",
+    "wardrobeValue": "衣柜总价值",
+    "noData": "暂无数据",
+    "emptyTitle": "还没有统计数据",
+    "emptySubtitle": "添加单品并记录穿着后会显示统计图表"
+  },
+
+  "settings": {
+    "title": "设置",
+    "appearance": "外观",
+    "theme": "主题风格",
+    "language": "语言",
+    "profile": "个人资料",
+    "displayName": "昵称",
+    "dataManagement": "数据管理",
+    "exportData": "导出数据",
+    "about": "关于",
+    "version": "版本",
+    "privacy": "隐私政策",
+    "terms": "使用条款"
+  },
+
+  "common": {
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "done": "完成",
+    "back": "返回",
+    "retry": "重试",
+    "loading": "加载中...",
+    "error": "出错了",
+    "noResults": "没有找到结果",
+    "networkError": "网络连接失败，请检查网络后重试"
+  },
+
+  "outfits": {
+    "title": "搭配",
+    "emptyTitle": "搭配功能即将上线",
+    "emptySubtitle": "敬请期待衣橱搭配组合功能"
+  }
+}
